@@ -1,0 +1,572 @@
+
+/* =========================================
+   RKS HEADER AND LOGO
+========================================= */
+
+.rks-navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1001;
+
+  width: 100%;
+  height: 100px;
+
+  padding: 0 var(--page-padding);
+
+  display: flex;
+  align-items: center;
+
+  pointer-events: none;
+}
+
+.rks-logo {
+  position: absolute;
+  top: 50%;
+  left: var(--page-padding);
+
+  width: 115px;
+
+  display: block;
+
+  transform: translateY(-50%);
+
+  pointer-events: auto;
+}
+
+.rks-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* =========================================
+   RADIAL NAVIGATION - DESKTOP
+========================================= */
+
+.radial-navigation {
+  position: fixed;
+  top: 32px;
+  right: 40px;
+
+  z-index: 1100;
+
+  width: 58px;
+  height: 58px;
+}
+
+
+/* =========================================
+   MENU TOGGLE BUTTON
+========================================= */
+
+.radial-menu-toggle {
+  position: absolute;
+  inset: 0;
+
+  z-index: 10;
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--color-gold);
+  border-radius: 50%;
+
+  background: rgba(247, 243, 235, 0.9);
+  color: var(--color-navy);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 30px rgba(26, 38, 66, 0.12);
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.radial-menu-toggle:hover {
+  background: var(--color-gold);
+  color: white;
+}
+
+.radial-navigation.is-open .radial-menu-toggle {
+  background: var(--color-navy);
+  color: var(--color-ivory);
+
+  transform: rotate(90deg);
+}
+
+.radial-toggle-icon {
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radial-toggle-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+
+/* =========================================
+   DESKTOP RADIAL NAVIGATION ITEMS
+========================================= */
+
+.radial-navigation-items {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  pointer-events: none;
+  overflow: visible;
+}
+
+.radial-nav-link {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 46px;
+  height: 46px;
+
+  margin-top: -23px;
+  margin-left: -23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(201, 148, 58, 0.75);
+  border-radius: 50%;
+
+  background: rgba(247, 243, 235, 0.95);
+  color: var(--color-navy);
+
+  text-decoration: none;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform:
+    rotate(var(--angle))
+    translateY(0)
+    rotate(var(--counter-angle))
+    scale(0.2);
+
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.radial-link-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.radial-nav-label,
+.mobile-nav-arrow {
+  display: none;
+}
+
+
+/* =========================================
+   DESKTOP OPEN ANIMATION
+========================================= */
+
+.radial-navigation.is-open .radial-nav-link {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform:
+    rotate(var(--angle))
+    translateY(-125px)
+    rotate(var(--counter-angle))
+    scale(1);
+
+  transition-delay: var(--item-delay);
+}
+
+
+/* =========================================
+   DESKTOP HOVER AND ACTIVE
+========================================= */
+
+.radial-nav-link:hover,
+.radial-nav-link.active {
+  background: var(--color-navy);
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.radial-nav-link:hover {
+  transform:
+    rotate(var(--angle))
+    translateY(-155px)
+    rotate(var(--counter-angle))
+    scale(1.1);
+}
+
+
+/* =========================================
+   DESKTOP TOOLTIP
+========================================= */
+
+.radial-nav-link::after {
+  content: attr(data-label);
+
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+
+  padding: 7px 12px;
+
+  background: rgba(247, 243, 235, 0.97);
+  color: var(--color-navy);
+
+  border: 1px solid rgba(201, 148, 58, 0.45);
+  border-radius: 4px;
+
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+  pointer-events: none;
+
+  opacity: 0;
+
+  transform: translate(6px, -50%);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.radial-nav-link:hover::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+
+/* =========================================
+   FOCUS ACCESSIBILITY
+========================================= */
+
+.radial-nav-link:focus-visible,
+.radial-menu-toggle:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   DESKTOP BACKDROP
+========================================= */
+
+.radial-menu-backdrop {
+  position: fixed;
+  inset: 0;
+
+  z-index: 1090;
+
+  border: 0;
+  background: transparent;
+
+  cursor: default;
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* HEADER */
+
+  .rks-navbar {
+    height: 76px;
+  }
+
+  .rks-logo {
+    width: 82px;
+  }
+
+
+  /* MENU BUTTON */
+
+  .radial-navigation {
+    top: max(18px, env(safe-area-inset-top));
+    right: max(18px, env(safe-area-inset-right));
+
+    width: 50px;
+    height: 50px;
+  }
+
+  .radial-menu-toggle {
+    width: 50px;
+    height: 50px;
+  }
+
+
+  /* FULL-SCREEN MENU PANEL */
+
+  .radial-navigation-items {
+    position: fixed;
+    inset: 0;
+
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 0;
+
+    padding:
+      max(100px, calc(env(safe-area-inset-top) + 85px))
+      30px
+      max(35px, env(safe-area-inset-bottom));
+
+    background:
+      radial-gradient(
+        circle at 85% 12%,
+        rgba(201, 148, 58, 0.12),
+        transparent 32%
+      ),
+      var(--color-ivory);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-12px);
+
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      transform 0.35s ease;
+  }
+
+  .radial-navigation.is-open .radial-navigation-items {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+  }
+
+
+  /* MOBILE LINKS */
+
+  .radial-nav-link {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 62px;
+
+    margin: 0;
+    padding: 12px 2px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 17px;
+
+    border: 0;
+    border-bottom: 1px solid rgba(26, 38, 66, 0.15);
+
+    border-radius: 0;
+
+    background: transparent;
+    color: var(--color-navy);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+
+    transition:
+      opacity 0.3s ease,
+      transform 0.35s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+
+  /* STAGGERED ANIMATION */
+
+  .radial-navigation.is-open .radial-nav-link {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+
+    transition-delay: var(--item-delay);
+  }
+
+
+  /* MOBILE ICONS */
+
+  .radial-nav-link .radial-link-icon {
+    width: 19px;
+    height: 19px;
+
+    color: var(--color-gold);
+  }
+
+
+  /* MOBILE LINK LABELS */
+
+  .radial-nav-label {
+    display: block;
+
+    font-family: var(--font-heading);
+    font-size: clamp(23px, 6vw, 29px);
+    font-weight: 500;
+
+    line-height: 1.2;
+
+    color: var(--color-navy);
+  }
+
+
+  /* RIGHT ARROW */
+
+  .mobile-nav-arrow {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    margin-left: auto;
+
+    color: var(--color-gold);
+
+    transition: transform 0.25s ease;
+  }
+
+  .radial-nav-link:hover .mobile-nav-arrow {
+    transform: translate(3px, -3px);
+  }
+
+
+  /* ACTIVE LINK */
+
+  .radial-nav-link.active {
+    background: transparent;
+    color: var(--color-burgundy);
+    border-color: var(--color-gold);
+  }
+
+  .radial-nav-link.active .radial-nav-label {
+    color: var(--color-burgundy);
+  }
+
+
+  /* REMOVE DESKTOP TOOLTIP */
+
+  .radial-nav-link::after {
+    display: none;
+  }
+
+
+  /* REMOVE RADIAL TRANSFORMS */
+
+  .radial-navigation.is-open .radial-nav-link:hover {
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+  .radial-navigation-items {
+    padding-left: 23px;
+    padding-right: 23px;
+  }
+
+  .radial-nav-link {
+    min-height: 57px;
+    gap: 14px;
+  }
+
+  .radial-nav-label {
+    font-size: 24px;
+  }
+}
+
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .radial-navigation {
+    top: 26px;
+    right: 28px;
+  }
+
+  .rks-logo {
+    width: 100px;
+  }
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .radial-menu-toggle,
+  .radial-nav-link,
+  .radial-navigation-items {
+    transition: none !important;
+  }
+}

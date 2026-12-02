@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://royalkingssecurity.com/sitemap.xml

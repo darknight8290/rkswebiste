@@ -1,0 +1,867 @@
+
+/* =========================================
+   RKS PROJECTS PAGE
+   Ivory | Navy | Gold
+========================================= */
+
+.projects-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+/* =========================================
+   01. HERO
+========================================= */
+
+.projects-hero {
+  position: relative;
+  min-height: 650px;
+  padding: 150px var(--page-padding) 85px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+.projects-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 950px;
+}
+
+.projects-eyebrow {
+  color: #a87529;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.projects-hero h1 {
+  margin-top: 28px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(85px, 12vw, 155px);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -4px;
+}
+
+.projects-hero h1 em {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.projects-hero p {
+  max-width: 440px;
+  margin-top: 32px;
+  color: rgba(26, 38, 66, 0.72);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.projects-hero-number {
+  position: absolute;
+  right: var(--page-padding);
+  bottom: 35px;
+  z-index: 2;
+  color: rgba(26, 38, 66, 0.55);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.projects-hero-watermark {
+  position: absolute;
+  right: -30px;
+  bottom: -125px;
+  color: rgba(26, 38, 66, 0.035);
+  font-family: var(--font-heading);
+  font-size: clamp(300px, 52vw, 720px);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* =========================================
+   COMMON SECTION LABEL
+========================================= */
+
+.projects-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(26, 38, 66, 0.18);
+  color: var(--color-navy);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.projects-section-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 70px;
+  padding: 48px 0 38px;
+}
+
+.projects-section-heading h2,
+.projects-gallery-heading h2,
+.projects-achievements-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 6.8vw, 86px);
+  font-weight: 400;
+  line-height: 0.98;
+}
+
+.projects-section-heading h2 em,
+.projects-gallery-heading h2 em,
+.projects-achievements-heading h2 em,
+.projects-closing h2 em {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.projects-section-heading p,
+.projects-gallery-heading p {
+  max-width: 470px;
+  padding-bottom: 7px;
+  color: rgba(26, 38, 66, 0.72);
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+/* =========================================
+   02. CELEBRITY SECURITY
+========================================= */
+
+.projects-celebrity-section {
+  padding: 80px var(--page-padding);
+  background: var(--color-ivory);
+}
+
+.celebrity-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.celebrity-card {
+  position: relative;
+  height: 470px;
+  overflow: hidden;
+  background: var(--color-navy);
+  color: white;
+}
+
+.celebrity-card::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 35%,
+    rgba(10, 15, 27, 0.82) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.celebrity-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+  transition: transform 0.65s ease;
+}
+
+.celebrity-card:hover img {
+  transform: scale(1.055);
+}
+
+.celebrity-card-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.celebrity-card-caption {
+  position: absolute;
+  right: 24px;
+  bottom: 25px;
+  left: 24px;
+  z-index: 2;
+}
+
+.celebrity-card-caption > span {
+  color: #e8c482;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.celebrity-card-caption h3 {
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 35px;
+  font-weight: 500;
+}
+
+/* =========================================
+   03. TRUSTED PARTNERS
+========================================= */
+
+.projects-partners-section {
+  padding: 80px var(--page-padding);
+  background: var(--color-soft-ivory);
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.partner-logo-card {
+  min-height: 155px;
+  padding: 18px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid rgba(26, 38, 66, 0.10);
+  background: #fffdfa;
+  text-align: center;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.partner-logo-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(201, 148, 58, 0.7);
+  box-shadow: 0 12px 28px rgba(26, 38, 66, 0.07);
+}
+
+.partner-logo-image {
+  width: 100%;
+  height: 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.partner-logo-card img {
+  max-width: 100%;
+  max-height: 62px;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.partner-logo-card > span {
+  max-width: 180px;
+  color: rgba(26, 38, 66, 0.76);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   04. ACHIEVEMENTS
+========================================= */
+
+.projects-achievements-section {
+  padding: 90px var(--page-padding);
+  background: var(--color-navy);
+  color: var(--color-ivory);
+}
+
+.projects-achievements-inner {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 65px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.projects-achievements-heading > span {
+  color: var(--color-gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.projects-achievements-heading h2 {
+  margin-top: 26px;
+  color: var(--color-ivory);
+}
+
+.projects-achievements-heading p {
+  max-width: 390px;
+  margin-top: 22px;
+  color: rgba(247, 243, 235, 0.68);
+  font-size: 12px;
+  line-height: 1.95;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(247, 243, 235, 0.18);
+  border-left: 1px solid rgba(247, 243, 235, 0.18);
+}
+
+.achievement-card {
+  min-height: 225px;
+  padding: 25px;
+  border-right: 1px solid rgba(247, 243, 235, 0.18);
+  border-bottom: 1px solid rgba(247, 243, 235, 0.18);
+}
+
+.achievement-card > svg {
+  color: var(--color-gold);
+}
+
+.achievement-card strong {
+  display: block;
+  margin-top: 18px;
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: 47px;
+  font-weight: 500;
+}
+
+.achievement-card h3 {
+  margin-top: 5px;
+  color: var(--color-ivory);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.achievement-card p {
+  margin-top: 10px;
+  color: rgba(247, 243, 235, 0.62);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+/* =========================================
+   05. TESTIMONIALS
+========================================= */
+
+.projects-testimonials-section {
+  padding: 80px var(--page-padding);
+  background: var(--color-ivory);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.testimonial-card {
+  min-height: 315px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(26, 38, 66, 0.12);
+  background: #fffdfa;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 148, 58, 0.55);
+  box-shadow: 0 14px 30px rgba(26, 38, 66, 0.06);
+}
+
+.testimonial-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-gold);
+}
+
+.testimonial-card-top > div {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.testimonial-card > p {
+  flex: 1;
+  margin-top: 22px;
+  color: rgba(26, 38, 66, 0.78);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.testimonial-organization {
+  margin-top: 20px;
+  color: #9c6b20;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(26, 38, 66, 0.12);
+}
+
+.testimonial-author > span {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: var(--color-gold);
+  font-family: var(--font-heading);
+  font-size: 19px;
+}
+
+.testimonial-author strong,
+.testimonial-author small {
+  display: block;
+}
+
+.testimonial-author strong {
+  color: var(--color-navy);
+  font-size: 10px;
+}
+
+.testimonial-author small {
+  margin-top: 4px;
+  color: rgba(26, 38, 66, 0.58);
+  font-size: 9px;
+}
+
+/* =========================================
+   06. SERVICE SCENARIOS
+========================================= */
+
+.projects-gallery-section {
+  padding: 80px var(--page-padding) 90px;
+  background: var(--color-soft-ivory);
+}
+
+.projects-gallery-heading {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 65px;
+  padding-top: 48px;
+}
+
+.projects-gallery-note {
+  margin: 12px 0 20px;
+  color: rgba(26, 38, 66, 0.58);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.projects-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.project-showcase-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(26, 38, 66, 0.10);
+  background: #fffdfa;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-showcase-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(201, 148, 58, 0.8);
+  box-shadow: 0 18px 40px rgba(26, 38, 66, 0.09);
+}
+
+.project-showcase-image {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.32;
+  overflow: hidden;
+  background: #d8d6d0;
+}
+
+.project-showcase-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.project-showcase-card:hover .project-showcase-image img {
+  transform: scale(1.05);
+}
+
+.project-showcase-image > span {
+  position: absolute;
+  left: 17px;
+  bottom: 15px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 8px #000;
+}
+
+.project-showcase-copy {
+  padding: 24px 23px 26px;
+}
+
+.project-showcase-copy > span {
+  color: #a87529;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.project-showcase-copy h3 {
+  margin-top: 12px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.5vw, 35px);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+.project-showcase-copy p {
+  margin-top: 13px;
+  color: rgba(26, 38, 66, 0.70);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   07. CLOSING SECTION
+========================================= */
+
+.projects-closing {
+  min-height: 440px;
+  padding: 90px var(--page-padding);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-ivory);
+}
+
+.projects-closing > span {
+  color: #a87529;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.projects-closing h2 {
+  margin-top: 24px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(60px, 9vw, 110px);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.projects-closing h2 em {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.projects-closing p {
+  max-width: 490px;
+  margin-top: 25px;
+  color: rgba(26, 38, 66, 0.72);
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+.projects-closing-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.projects-closing-link {
+  min-height: 50px;
+  padding: 0 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border: 1px solid var(--color-gold);
+  color: var(--color-navy);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.projects-closing-primary {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.projects-closing-primary:hover {
+  transform: translateY(-3px);
+  background: var(--color-navy);
+  color: var(--color-ivory);
+  border-color: var(--color-navy);
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .projects-achievements-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .partners-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .projects-section-heading,
+  .projects-gallery-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .celebrity-card {
+    height: 390px;
+  }
+
+  .projects-hero {
+    min-height: 570px;
+  }
+
+  .projects-hero h1 {
+    font-size: clamp(75px, 11vw, 110px);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .projects-hero {
+    min-height: 520px;
+    padding-top: 135px;
+  }
+
+  .projects-hero h1 {
+    font-size: clamp(60px, 12vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -2px;
+  }
+
+  .projects-hero p {
+    max-width: 340px;
+    margin-top: 25px;
+    font-size: 12px;
+  }
+
+  .projects-hero-number {
+    bottom: 25px;
+    font-size: 9px;
+  }
+
+  .projects-section-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .projects-celebrity-section,
+  .projects-partners-section,
+  .projects-testimonials-section,
+  .projects-gallery-section {
+    padding: 60px 7%;
+  }
+
+  .projects-achievements-section {
+    padding: 65px 7%;
+  }
+
+  .projects-section-heading,
+  .projects-gallery-heading {
+    padding: 38px 0 28px;
+  }
+
+  .projects-section-heading h2,
+  .projects-gallery-heading h2,
+  .projects-achievements-heading h2 {
+    font-size: clamp(44px, 11vw, 62px);
+  }
+
+  .projects-section-heading p,
+  .projects-gallery-heading p {
+    font-size: 12px;
+  }
+
+  .celebrity-gallery {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .celebrity-card {
+    height: 430px;
+  }
+
+  .partners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .partner-logo-card {
+    min-height: 125px;
+    padding: 12px;
+  }
+
+  .partner-logo-card > span {
+    font-size: 9px;
+  }
+
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .achievement-card {
+    min-height: 195px;
+    padding: 16px;
+  }
+
+  .achievement-card strong {
+    font-size: 37px;
+  }
+
+  .achievement-card p {
+    font-size: 10px;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .testimonial-card {
+    min-height: 280px;
+    padding: 21px;
+  }
+
+  .testimonial-card > p {
+    font-size: 19px;
+  }
+
+  .projects-gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .project-showcase-copy {
+    padding: 20px;
+  }
+
+  .project-showcase-copy h3 {
+    font-size: 30px;
+  }
+
+  .projects-closing {
+    min-height: 390px;
+    padding: 70px 7%;
+  }
+
+  .projects-closing h2 {
+    font-size: clamp(48px, 10vw, 70px);
+  }
+
+  .projects-closing p {
+    font-size: 12px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .projects-section-label {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+
+  .projects-hero h1 {
+    font-size: 55px;
+  }
+
+  .achievement-card {
+    padding: 13px;
+  }
+
+  .achievement-card strong {
+    font-size: 32px;
+  }
+
+  .projects-closing h2 {
+    font-size: 45px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrity-card img,
+  .partner-logo-card,
+  .testimonial-card,
+  .project-showcase-card,
+  .project-showcase-image img,
+  .projects-closing-link {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,434 @@
+
+/* =========================================
+   RKS SERVICES — PHOTO STYLES
+   1. Image frame
+   2. Hero collage
+   3. Intro collage
+   4. Animated field gallery
+   5. Spacing overrides
+========================================= */
+
+/* =========================================
+   1. IMAGE FRAME
+========================================= */
+
+.svc-img-frame {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #DCD6CA;
+  border: 1px solid rgba(26, 38, 66, 0.1);
+  border-radius: 4px;
+}
+
+.svc-img-frame::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background-image: var(--img-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(22px);
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+.svc-img-frame img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.svc-img-frame:hover img {
+  transform: scale(1.03);
+}
+
+.svc-img-label {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 30px 14px 11px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(13, 22, 39, 0.82)
+  );
+  color: #fff;
+  font-family: "Raleway", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+/* Gentle floating motion */
+
+.svc-float {
+  animation: svcFloat 7s ease-in-out infinite;
+}
+
+.svc-intro-photo-3.svc-float {
+  animation-delay: -3.5s;
+}
+
+@keyframes svcFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* =========================================
+   2. HERO COLLAGE
+========================================= */
+
+.svc-hero-gallery {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.svc-hero-main {
+  height: 420px;
+}
+
+.svc-hero-secondary {
+  height: 320px;
+  margin-top: 70px;
+}
+
+/* =========================================
+   3. INTRO COLLAGE
+========================================= */
+
+.svc-intro-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  height: 500px;
+}
+
+.svc-intro-photo {
+  min-width: 0;
+  min-height: 0;
+}
+
+.svc-intro-photo-1 {
+  grid-row: 1 / span 2;
+}
+
+/* =========================================
+   4. ANIMATED FIELD GALLERY
+   Ivory background to match website theme
+========================================= */
+
+.svc-gallery {
+  --row-height: 270px;
+
+  padding: 70px 0 55px;
+  background: #F7F3EB;
+  color: #1A2642;
+  overflow: hidden;
+}
+
+.svc-gallery-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 38px;
+  padding: 0 var(--page-padding, 6%);
+}
+
+.svc-gallery-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  color: #8F5F14;
+  font-family: "Raleway", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+}
+
+.svc-gallery-heading h2 {
+  margin: 0;
+  color: #1A2642;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(44px, 5.5vw, 78px);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.svc-gallery-heading h2 em {
+  color: #8F5F14;
+  font-weight: 400;
+}
+
+.svc-gallery-heading p {
+  max-width: 360px;
+  margin: 0 0 6px;
+  color: #625D55;
+  font-family: "Raleway", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.svc-marquee {
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.svc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: svcMarquee 70s linear infinite;
+}
+
+.svc-marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 80s;
+}
+
+.svc-marquee:hover .svc-marquee-track {
+  animation-play-state: paused;
+}
+
+.svc-marquee-card {
+  position: relative;
+  flex: none;
+  height: var(--row-height);
+  margin: 0 14px 0 0;
+  overflow: hidden;
+  background: #EDE7DC;
+  border: 1px solid rgba(26, 38, 66, 0.12);
+  border-radius: 4px;
+}
+
+.svc-marquee-card img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transition: transform 0.6s ease;
+}
+
+.svc-marquee-card:hover img {
+  transform: scale(1.04);
+}
+
+.svc-marquee-card figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 34px 14px 12px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(13, 22, 39, 0.85)
+  );
+  color: #fff;
+  font-family: "Raleway", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+@keyframes svcMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.svc-gallery-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 26px var(--page-padding, 6%) 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(26, 38, 66, 0.2);
+  color: #625D55;
+  font-family: "Raleway", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   5. COMPACT SPACING FOR SERVICES PAGE
+========================================= */
+
+.services-page .services-intro {
+  padding-top: 48px;
+  padding-bottom: 55px;
+}
+
+.services-page .services-list-section {
+  padding-top: 55px;
+  padding-bottom: 55px;
+}
+
+.services-page .services-list-heading {
+  margin-bottom: 25px;
+}
+
+.services-page .services-accordion {
+  margin-top: 20px;
+}
+
+.services-page .services-list-bottom {
+  margin-top: 25px;
+}
+
+.services-page .services-why {
+  padding-top: 55px;
+  padding-bottom: 45px;
+}
+
+.services-page .services-why-heading {
+  margin-bottom: 25px;
+}
+
+.services-page .services-why-grid {
+  margin-top: 20px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .svc-hero-main {
+    height: 340px;
+  }
+
+  .svc-hero-secondary {
+    height: 260px;
+    margin-top: 55px;
+  }
+
+  .svc-intro-gallery {
+    height: 430px;
+  }
+
+  .svc-gallery {
+    --row-height: 230px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .svc-hero-gallery {
+    margin-top: 10px;
+    gap: 10px;
+  }
+
+  .svc-hero-main {
+    height: 270px;
+  }
+
+  .svc-hero-secondary {
+    height: 205px;
+    margin-top: 40px;
+  }
+
+  .svc-intro-gallery {
+    height: 380px;
+    gap: 10px;
+  }
+
+  .svc-gallery {
+    --row-height: 190px;
+    padding: 50px 0 40px;
+  }
+
+  .svc-gallery-heading {
+    display: block;
+    margin-bottom: 26px;
+  }
+
+  .svc-gallery-heading p {
+    margin-top: 14px;
+  }
+
+  .svc-marquee-card {
+    margin-right: 10px;
+  }
+
+  .svc-gallery-footer {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 8px;
+  }
+
+  .services-page .services-intro,
+  .services-page .services-list-section,
+  .services-page .services-why {
+    padding-top: 38px;
+    padding-bottom: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+  .svc-hero-main {
+    height: 225px;
+  }
+
+  .svc-hero-secondary {
+    height: 170px;
+    margin-top: 30px;
+  }
+
+  .svc-intro-gallery {
+    height: 330px;
+  }
+
+  .svc-gallery {
+    --row-height: 165px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-float,
+  .svc-marquee-track {
+    animation: none;
+  }
+
+  .svc-marquee {
+    overflow-x: auto;
+  }
+
+  .svc-img-frame img,
+  .svc-marquee-card img {
+    transition: none;
+  }
+}

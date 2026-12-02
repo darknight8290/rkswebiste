@@ -1,0 +1,900 @@
+/* =========================================
+   SERVICES PAGE — RKS
+========================================= */
+
+.services-page {
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-ivory, #F7F3EB);
+  color: var(--color-navy, #1A2642);
+}
+
+.services-page * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   COMMON SECTION LABEL
+========================================= */
+
+.services-section-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(26, 38, 66, 0.2);
+
+  font-family: "Raleway", sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--color-burgundy, #6B1F2A);
+}
+
+
+/* =========================================
+   HERO  (text left, photos right)
+========================================= */
+
+.services-hero {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: center;
+  padding: 115px var(--page-padding, 6%) 105px;
+  background: #F7F3EB;
+  overflow: hidden;
+}
+
+.services-hero::before {
+  content: "RKS";
+  position: absolute;
+  right: -20px;
+  bottom: -85px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(250px, 37vw, 520px);
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(26, 38, 66, 0.035);
+  pointer-events: none;
+}
+
+.services-hero-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.services-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.services-eyebrow {
+  display: block;
+  font-family: "Raleway", sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--color-burgundy);
+}
+
+.services-hero h1 {
+  margin-top: 35px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(64px, 8.5vw, 130px);
+  font-weight: 400;
+  line-height: 0.82;
+  letter-spacing: -4px;
+}
+
+.services-hero h1 em {
+  color: var(--color-gold, #C9943A);
+  font-weight: 400;
+}
+
+.services-hero-content p {
+  max-width: 470px;
+  margin-top: 35px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(26, 38, 66, 0.78);
+}
+
+.services-hero-bottom {
+  position: absolute;
+  right: var(--page-padding, 6%);
+  bottom: 28px;
+  left: var(--page-padding, 6%);
+  z-index: 2;
+
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  border-top: 1px solid rgba(26, 38, 66, 0.18);
+
+  font-family: "Raleway", sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--color-burgundy);
+}
+
+
+/* =========================================
+   INTRO  (text left, photos right)
+========================================= */
+
+.services-intro {
+  padding: 45px var(--page-padding, 6%) 50px;
+  background: #F0EDE6;
+}
+
+.services-intro-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 35px;
+}
+
+.services-small-label {
+  display: block;
+  margin-bottom: 12px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--color-burgundy);
+}
+
+.services-intro-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(48px, 5.5vw, 78px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+.services-intro-heading h2 em {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.services-intro-description {
+  max-width: 520px;
+  margin-top: 26px;
+}
+
+.services-intro-description > p {
+  font-family: "Raleway", sans-serif;
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(26, 38, 66, 0.8);
+}
+
+.services-intro-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(26, 38, 66, 0.2);
+
+  font-family: "Raleway", sans-serif;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--color-burgundy);
+}
+
+
+/* =========================================
+   SERVICES LIST
+========================================= */
+
+.services-list-section {
+  padding: 75px var(--page-padding, 6%) 80px;
+  background: #F7F3EB;
+}
+
+.services-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 45px;
+  padding-top: 45px;
+}
+
+.services-list-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(55px, 7vw, 92px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -2px;
+}
+
+.services-list-heading h2 em {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.services-list-heading > div > p,
+.services-list-heading > p {
+  max-width: 350px;
+  padding-bottom: 8px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(26, 38, 66, 0.75);
+}
+
+
+/* =========================================
+   SERVICE ACCORDION
+========================================= */
+
+.services-accordion {
+  display: flex;
+  width: 100%;
+  height: 430px;
+  gap: 12px;
+  margin-top: 45px;
+}
+
+.service-accordion-card {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+
+  border: 1px solid rgba(201, 148, 58, 0.7);
+  border-radius: 3px;
+
+  color: var(--color-navy);
+  text-decoration: none;
+
+  transition:
+    flex 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease;
+
+  animation: serviceCardEnter 0.7s both;
+  animation-delay: calc(var(--card-index) * 0.07s);
+}
+
+.card-light {
+  background: #FBF9F4;
+}
+
+.card-soft {
+  background: #EEE9DF;
+}
+
+.service-accordion-card:hover,
+.service-accordion-card:focus-visible {
+  flex: 4;
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+
+/* CARD IMAGE */
+
+.service-accordion-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  opacity: 0.06;
+  transform: scale(1.1);
+
+  transition:
+    opacity 0.7s ease,
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-accordion-card:hover .service-accordion-image,
+.service-accordion-card:focus-visible .service-accordion-image {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+/* IMAGE OVERLAY */
+
+.service-accordion-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    180deg,
+    rgba(18, 29, 51, 0.05) 0%,
+    rgba(18, 29, 51, 0.2) 35%,
+    rgba(18, 29, 51, 0.9) 100%
+  );
+
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.service-accordion-card:hover .service-accordion-overlay,
+.service-accordion-card:focus-visible .service-accordion-overlay {
+  opacity: 1;
+}
+
+
+/* CARD NUMBER */
+
+.service-accordion-top {
+  position: absolute;
+  z-index: 3;
+  top: 23px;
+  left: 20px;
+
+  color: var(--color-burgundy);
+}
+
+.service-accordion-number {
+  font-family: "Raleway", sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.service-accordion-card:hover .service-accordion-top {
+  color: var(--color-gold);
+}
+
+
+/* VERTICAL TITLE */
+
+.service-accordion-vertical-title {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+
+  width: max-content;
+  max-width: 300px;
+  margin: 0;
+
+  transform: translate(-50%, -50%) rotate(-90deg);
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-align: center;
+  color: var(--color-navy);
+
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s ease,
+    color 0.4s ease;
+}
+
+.service-accordion-card:hover .service-accordion-vertical-title,
+.service-accordion-card:focus-visible .service-accordion-vertical-title {
+  opacity: 0;
+  transform: translate(-50%, -40%) rotate(-90deg);
+}
+
+
+/* EXPANDED CONTENT */
+
+.service-accordion-content {
+  position: absolute;
+  z-index: 3;
+  right: 28px;
+  bottom: 30px;
+  left: 28px;
+
+  opacity: 0;
+  transform: translateY(25px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.5s ease;
+}
+
+.service-accordion-card:hover .service-accordion-content,
+.service-accordion-card:focus-visible .service-accordion-content {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.2s;
+}
+
+.service-accordion-tag {
+  display: block;
+  margin-bottom: 14px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--color-gold);
+}
+
+.service-accordion-content h3 {
+  max-width: 450px;
+  margin: 0;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(35px, 4vw, 55px);
+  font-weight: 400;
+  line-height: 0.95;
+  color: #F7F3EB;
+}
+
+.service-accordion-content p {
+  max-width: 420px;
+  margin-top: 16px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* SERVICES BOTTOM */
+
+.services-list-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+
+  margin-top: 30px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(26, 38, 66, 0.2);
+}
+
+.services-list-bottom > span {
+  font-family: "Raleway", sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--color-burgundy);
+}
+
+
+/* =========================================
+   WHY RKS
+========================================= */
+
+.services-why {
+  padding: 70px var(--page-padding, 6%) 45px;
+  background: #F0EDE6;
+}
+
+.services-why-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 50px;
+  padding-top: 40px;
+}
+
+.services-why-heading h2 {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(65px, 7vw, 95px);
+  font-weight: 400;
+  line-height: 0.85;
+}
+
+.services-why-heading h2 em {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.services-why-heading > p {
+  max-width: 380px;
+  padding-bottom: 8px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(26, 38, 66, 0.75);
+}
+
+.services-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 45px;
+}
+
+.services-why-card {
+  position: relative;
+  min-height: 205px;
+  padding: 25px 23px;
+
+  background: #F9F6F0;
+  border: 1px solid rgba(201, 148, 58, 0.35);
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease;
+}
+
+.services-why-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold);
+  background: #FBF9F4;
+}
+
+.services-why-card > span {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 35px;
+  color: var(--color-gold);
+}
+
+.services-why-card h3 {
+  margin-top: 18px;
+
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.services-why-card p {
+  max-width: 300px;
+  margin-top: 10px;
+
+  font-family: "Raleway", sans-serif;
+  font-size: 11px;
+  line-height: 1.8;
+  color: rgba(26, 38, 66, 0.75);
+}
+
+.why-card-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-gold);
+  transition: width 0.5s ease;
+}
+
+.services-why-card:hover .why-card-line {
+  width: 100%;
+}
+
+.services-why-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 35px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(26, 38, 66, 0.2);
+
+  font-family: "Raleway", sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: var(--color-burgundy);
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes serviceCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+  .services-hero-layout {
+    gap: 35px;
+  }
+
+  .services-intro-content {
+    gap: 35px;
+  }
+
+  .services-accordion {
+    height: 390px;
+    gap: 9px;
+  }
+
+  .service-accordion-card:hover {
+    flex: 3.5;
+  }
+
+  .service-accordion-vertical-title {
+    font-size: 21px;
+  }
+
+  .services-why-grid {
+    gap: 12px;
+  }
+
+  .services-why-card {
+    padding: 22px 18px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE / TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .services-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .services-hero-content {
+    max-width: 100%;
+  }
+
+  .services-intro-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .services-hero {
+    min-height: auto;
+    padding-top: 100px;
+    padding-bottom: 120px;
+  }
+
+  .services-hero h1 {
+    font-size: clamp(70px, 17vw, 110px);
+    letter-spacing: -3px;
+  }
+
+  .services-hero-content p {
+    max-width: 400px;
+    font-size: 12px;
+  }
+
+  .services-hero-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+
+  /* INTRO */
+
+  .services-intro {
+    padding-top: 40px;
+    padding-bottom: 45px;
+  }
+
+  .services-intro-content {
+    gap: 28px;
+    padding-top: 30px;
+  }
+
+  .services-intro-heading h2 {
+    font-size: clamp(55px, 11vw, 75px);
+  }
+
+
+  /* SERVICES */
+
+  .services-list-section {
+    padding-top: 60px;
+    padding-bottom: 65px;
+  }
+
+  .services-list-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 35px;
+  }
+
+  .services-list-heading h2 {
+    font-size: clamp(55px, 10vw, 75px);
+  }
+
+  .services-accordion {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+    margin-top: 35px;
+  }
+
+  .service-accordion-card {
+    flex: none;
+    width: 100%;
+    height: 105px;
+    min-height: 105px;
+  }
+
+  .service-accordion-card:hover,
+  .service-accordion-card:focus-visible {
+    flex: none;
+    height: 280px;
+  }
+
+  .service-accordion-image {
+    opacity: 0;
+  }
+
+  .service-accordion-vertical-title {
+    top: 50%;
+    left: 25px;
+    width: auto;
+    max-width: calc(100% - 85px);
+    transform: translateY(-50%);
+    text-align: left;
+    font-size: 25px;
+  }
+
+  .service-accordion-card:hover .service-accordion-vertical-title,
+  .service-accordion-card:focus-visible .service-accordion-vertical-title {
+    opacity: 0;
+    transform: translateY(-50%);
+  }
+
+  .service-accordion-top {
+    top: 18px;
+    left: auto;
+    right: 18px;
+  }
+
+  .service-accordion-content {
+    left: 22px;
+    right: 22px;
+    bottom: 22px;
+  }
+
+  .service-accordion-content h3 {
+    font-size: 35px;
+  }
+
+  .service-accordion-content p {
+    font-size: 11px;
+  }
+
+  .service-accordion-card:hover .service-accordion-image,
+  .service-accordion-card:focus-visible .service-accordion-image {
+    opacity: 1;
+  }
+
+  .services-list-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+
+  /* WHY RKS */
+
+  .services-why {
+    padding-top: 55px;
+    padding-bottom: 35px;
+  }
+
+  .services-why-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding-top: 35px;
+  }
+
+  .services-why-heading h2 {
+    font-size: clamp(60px, 11vw, 80px);
+  }
+
+  .services-why-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .services-why-card {
+    min-height: 175px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .services-section-label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .services-hero h1 {
+    font-size: 68px;
+  }
+
+  .services-hero-bottom {
+    font-size: 7px;
+  }
+
+  .services-intro-heading h2 {
+    font-size: 52px;
+  }
+
+  .service-accordion-card {
+    height: 95px;
+    min-height: 95px;
+  }
+
+  .service-accordion-card:hover,
+  .service-accordion-card:focus-visible {
+    height: 270px;
+  }
+
+  .service-accordion-vertical-title {
+    font-size: 22px;
+  }
+
+  .service-accordion-content h3 {
+    font-size: 30px;
+  }
+
+  .services-why-card h3 {
+    font-size: 27px;
+  }
+
+  .services-why-bottom {
+    font-size: 7px;
+  }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .services-page *,
+  .services-page *::before,
+  .services-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+}

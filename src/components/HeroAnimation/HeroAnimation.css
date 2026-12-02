@@ -1,0 +1,629 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;500;600;700;800&display=swap");
+
+/* =========================================
+   RKS RAJASTHAN COVERAGE
+========================================= */
+
+.rks-coverage {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #F7F3EB;
+  color: #1A2642;
+  font-family: "Raleway", Arial, sans-serif;
+  isolation: isolate;
+}
+
+.rks-coverage,
+.rks-coverage * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MAP SECTION
+========================================= */
+
+.rks-map-section {
+  width: 100%;
+  padding: 85px clamp(24px, 6vw, 100px) 65px;
+  background: #F7F3EB;
+}
+
+.rks-map-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 48px;
+}
+
+.rks-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #A17B45;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.rks-gold-line {
+  width: 32px;
+  height: 1px;
+  background: #C9943A;
+}
+
+.rks-map-heading h2 {
+  margin: 0;
+  font-size: clamp(35px, 5vw, 66px);
+  font-weight: 500;
+  letter-spacing: -2.5px;
+  line-height: 1.05;
+  color: #1A2642;
+}
+
+.rks-map-heading h2 span {
+  font-family: "Bebas Neue", sans-serif;
+  color: #A67B3F;
+  letter-spacing: 1px;
+}
+
+.rks-map-heading > p {
+  max-width: 340px;
+  margin: 0 0 5px;
+  color: #777064;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   MAP + CITY SELECTOR LAYOUT
+========================================= */
+
+.rks-map-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 470px;
+  border: 1px solid rgba(26, 38, 66, 0.12);
+  background: #F0EDE5;
+}
+
+/* =========================================
+   CITY SELECTOR
+========================================= */
+
+.rks-city-selector {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px;
+  background: #F0EDE5;
+  border-right: 1px solid rgba(26, 38, 66, 0.12);
+  position: relative;
+  z-index: 2;
+}
+
+.rks-selector-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(26, 38, 66, 0.15);
+  color: #8B7558;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.rks-city-list {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  gap: 4px;
+}
+
+.rks-city-button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 9px !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+
+  color: #5C584F !important;
+  cursor: pointer;
+
+  text-align: left;
+  font-family: "Raleway", sans-serif;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.rks-city-button:hover {
+  background: rgba(201, 148, 58, 0.08) !important;
+  color: #1A2642 !important;
+}
+
+.rks-city-button.active {
+  background: #E8E0D2 !important;
+  border-color: rgba(201, 148, 58, 0.28) !important;
+  color: #1A2642 !important;
+}
+
+.rks-city-number {
+  color: #A98A5E;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  min-width: 18px;
+}
+
+.rks-city-name {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rks-city-arrow {
+  opacity: 0;
+  color: #A77A38;
+  transform: translate(-4px, 4px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.rks-city-button:hover .rks-city-arrow,
+.rks-city-button.active .rks-city-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.rks-map-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 24px;
+  color: #8C785B;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   MAP CANVAS
+========================================= */
+
+.rks-map-wrap {
+  min-width: 0;
+  min-height: 470px;
+  height: 470px;
+  position: relative;
+  overflow: hidden;
+  background: #1B100A;
+}
+
+.rks-map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rks-map-top-label {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  right: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  pointer-events: none;
+  color: rgba(255, 230, 193, 0.7);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rks-map-bottom-label {
+  position: absolute;
+  bottom: 20px;
+  right: 24px;
+
+  pointer-events: none;
+  color: rgba(255, 230, 193, 0.65);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   CITY INFORMATION PANEL
+========================================= */
+
+.rks-city-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 70px;
+
+  padding: 65px clamp(24px, 6vw, 100px) 70px;
+
+  background: #F7F3EB;
+  border-top: 1px solid rgba(26, 38, 66, 0.12);
+
+  animation: rks-panel-enter 0.55s ease both;
+}
+
+@keyframes rks-panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   CITY TITLE
+========================================= */
+
+.rks-city-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.rks-city-overline {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+
+  color: #9B805B;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.rks-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #78836A;
+  letter-spacing: 1px;
+}
+
+.rks-status > span {
+  width: 6px;
+  height: 6px;
+  background: #84966D;
+  border-radius: 50%;
+}
+
+.rks-city-main h2 {
+  margin: 0;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(85px, 12vw, 160px);
+  line-height: 0.9;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #1A2642;
+}
+
+.rks-city-description {
+  max-width: 460px;
+  margin: 25px 0 0;
+  color: #726D64;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   PREVIOUS / NEXT CONTROLS
+========================================= */
+
+.rks-city-controls {
+  width: 100%;
+  max-width: 410px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 38px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(26, 38, 66, 0.15);
+}
+
+.rks-city-controls button {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 8px 0 !important;
+  margin: 0 !important;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+
+  color: #8D6938 !important;
+  font-family: "Raleway", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.rks-city-controls button:hover {
+  color: #1A2642 !important;
+}
+
+.rks-city-controls > span {
+  color: #1A2642;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.rks-city-controls > span span {
+  color: #9C9588;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+/* =========================================
+   CITY FACTS
+========================================= */
+
+.rks-city-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rks-detail-row {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  gap: 20px;
+
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(26, 38, 66, 0.12);
+}
+
+.rks-detail-row:first-child {
+  border-top: 1px solid rgba(26, 38, 66, 0.12);
+}
+
+.rks-detail-row > span {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  padding-top: 3px;
+
+  color: #A17B45;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.rks-detail-row p {
+  margin: 0;
+  color: #615D55;
+  font-size: 12px;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.rks-coverage-detail {
+  border-bottom: none;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETS
+========================================= */
+
+@media (max-width: 1000px) {
+  .rks-map-section {
+    padding: 65px 30px 45px;
+  }
+
+  .rks-map-layout {
+    grid-template-columns: 185px minmax(0, 1fr);
+  }
+
+  .rks-city-selector {
+    padding: 23px 15px;
+  }
+
+  .rks-map-wrap {
+    height: 430px;
+    min-height: 430px;
+  }
+
+  .rks-city-panel {
+    gap: 35px;
+    padding: 55px 30px;
+  }
+
+  .rks-detail-row {
+    grid-template-columns: 105px 1fr;
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .rks-map-section {
+    padding: 55px 18px 35px;
+  }
+
+  .rks-map-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .rks-map-heading h2 {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .rks-map-heading > p {
+    margin-top: 15px;
+    font-size: 12px;
+  }
+
+  .rks-map-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .rks-city-selector {
+    order: 2;
+    padding: 20px 15px;
+    border-right: none;
+    border-top: 1px solid rgba(26, 38, 66, 0.12);
+  }
+
+  .rks-selector-heading {
+    padding-bottom: 14px;
+  }
+
+  .rks-city-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .rks-city-button {
+    min-height: 42px;
+    gap: 7px;
+    padding: 7px !important;
+  }
+
+  .rks-city-name {
+    font-size: 11px;
+  }
+
+  .rks-city-arrow {
+    width: 12px;
+    height: 12px;
+  }
+
+  .rks-map-wrap {
+    order: 1;
+    height: 350px;
+    min-height: 350px;
+  }
+
+  .rks-map-top-label {
+    top: 15px;
+    left: 14px;
+    right: 14px;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .rks-map-bottom-label {
+    right: 14px;
+    bottom: 14px;
+    font-size: 7px;
+  }
+
+  .rks-city-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    padding: 45px 22px 50px;
+  }
+
+  .rks-city-main h2 {
+    font-size: clamp(90px, 22vw, 130px);
+  }
+
+  .rks-city-description {
+    margin-top: 18px;
+    font-size: 12px;
+  }
+
+  .rks-city-controls {
+    margin-top: 28px;
+  }
+
+  .rks-detail-row {
+    grid-template-columns: 100px 1fr;
+    gap: 12px;
+    padding: 15px 0;
+  }
+
+  .rks-detail-row > span {
+    font-size: 8px;
+  }
+
+  .rks-detail-row p {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .rks-city-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rks-city-name {
+    font-size: 10px;
+  }
+
+  .rks-detail-row {
+    grid-template-columns: 85px 1fr;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .rks-coverage *,
+  .rks-coverage *::before,
+  .rks-coverage *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
