@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { NavLink, Link } from "react-router-dom";
 
@@ -29,6 +28,21 @@ const navLinks = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Keep the logo visible while scrolling: switch to its compact style
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    handleScroll(); // set correct state on first load / refresh
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   // Close menu with Escape key
   useEffect(() => {
@@ -72,7 +86,7 @@ function Navbar() {
   return (
     <>
       {/* HEADER LOGO */}
-      <header className="rks-navbar">
+      <header className={`rks-navbar ${scrolled ? "is-scrolled" : ""}`}>
         <Link
           to="/"
           className="rks-logo"

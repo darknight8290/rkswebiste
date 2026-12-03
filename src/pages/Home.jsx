@@ -1,8 +1,8 @@
-
 import "./Home.css";
 import { useEffect, useState } from "react";
 import HeroRibbon from "../components/HeroRibbon/HeroRibbon";
 import Reveal from "../components/Reveal/Reveal";
+import MusicLicences from "../components/MusicLicences/MusicLicences";
 import { Link } from "react-router-dom";
 import serviceData from "../data/servicesData";
 
@@ -729,6 +729,9 @@ function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* MUSIC LICENCES (PPL / IPRS / NOVEX) */}
+      <MusicLicences />
 
       {/* FINAL CALL TO ACTION */}
       <section className="home-cta">

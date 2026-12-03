@@ -8,5 +8,7 @@ export default defineConfig({
   build: {
     sourcemap: false,
     minify: "terser",
+    target: "es2022",
+    chunkSizeWarningLimit: 1200,
   },
 });

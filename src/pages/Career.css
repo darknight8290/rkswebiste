@@ -1,4 +1,3 @@
-
 /* =========================================
    RKS CAREER PAGE
    Matching RKS Website Colour System
@@ -200,9 +199,11 @@
 .career-hero-image-frame {
   position: relative;
   width: 100%;
-  height: 510px;
   overflow: hidden;
-  background: #e9e1d3;
+  background: #e9e1d3; /* matches the photo's beige so spare space blends in */
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .career-hero-image-frame::after {
@@ -215,9 +216,10 @@
 
 .career-hero-image {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
+  height: auto;                 /* natural height, so nothing is cropped */
+  max-height: min(78vh, 680px); /* never taller than the screen */
+  object-fit: contain;          /* the full person always stays visible */
+  object-position: center;
   transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -351,10 +353,21 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch; /* every card in a row gets the same height */
   gap: 38px 25px;
 }
 
+/* The <Reveal> wrapper is the grid child: make it fill the cell
+   so the card inside can stretch to equal height */
+.career-services-grid > * {
+  display: flex;
+  min-width: 0;
+}
+
 .career-service-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   min-width: 0;
   background: #fff;
   border: 1px solid rgba(26, 38, 66, 0.1);
@@ -370,9 +383,13 @@
   box-shadow: 0 17px 40px rgba(26, 38, 66, 0.09);
 }
 
+/* Image box: fixed RATIO (not fixed height) so the crop stays
+   consistent on every screen size */
 .career-service-image-wrap {
   position: relative;
-  height: 265px;
+  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
   overflow: hidden;
   background: #e8e0d2;
 }
@@ -381,6 +398,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 20%; /* fallback – inline style per image overrides it */
   transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -405,6 +423,7 @@
 
 .career-service-content {
   position: relative;
+  flex: 1;
   min-height: 205px;
   padding: 25px 25px 29px;
 }
@@ -672,10 +691,6 @@
     font-size: clamp(54px, 7vw, 76px);
   }
 
-  .career-hero-image-frame {
-    height: 430px;
-  }
-
   .career-intro,
   .career-services,
   .career-opportunities {
@@ -692,9 +707,7 @@
     gap: 25px;
   }
 
-  .career-service-image-wrap {
-    height: 250px;
-  }
+  /* image height now comes from aspect-ratio – no fixed height here */
 
   .career-service-content {
     min-height: 190px;
@@ -754,10 +767,6 @@
     justify-self: center;
   }
 
-  .career-hero-image-frame {
-    height: clamp(340px, 105vw, 470px);
-  }
-
   .career-hero-watermark {
     right: 0;
     bottom: 20px;
@@ -814,8 +823,10 @@
     gap: 22px;
   }
 
+  /* Phones: cards are full width, so use a taller box
+     to keep heads and legs inside the frame */
   .career-service-image-wrap {
-    height: clamp(220px, 68vw, 330px);
+    aspect-ratio: 4 / 4;
   }
 
   .career-service-content {
@@ -900,10 +911,6 @@
 @media (max-width: 380px) {
   .career-hero-content h1 {
     font-size: 49px;
-  }
-
-  .career-service-image-wrap {
-    height: 215px;
   }
 
   .career-service-content h3 {

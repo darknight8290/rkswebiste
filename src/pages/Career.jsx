@@ -1,8 +1,13 @@
-
 import "./Career.css";
 import Reveal from "../components/Reveal/Reveal";
 import { Link } from "react-router-dom";
 
+/*
+  position = CSS object-position ("x% y%") – the focal point of each photo.
+  Lower Y (0-20%)  -> shows the TOP of the photo (keeps heads).
+  Higher Y (60%+)  -> shows the BOTTOM of the photo (keeps legs / feet).
+  Tweak these numbers per image until the crop looks right.
+*/
 const serviceData = [
   {
     number: "01",
@@ -10,6 +15,7 @@ const serviceData = [
     text: "We ensure the safety of gated communities, villas, and apartments through strict access control, vigilant visitor management, and round-the-clock patrolling.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230380/14.png",
+    position: "50% 20%",
   },
   {
     number: "02",
@@ -17,6 +23,7 @@ const serviceData = [
     text: "Our services for offices, malls, warehouses, and factories include intrusion detection, fire safety supervision, and reliable security guard deployment.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230380/13.jpg",
+    position: "50% 65%",
   },
   {
     number: "03",
@@ -24,6 +31,7 @@ const serviceData = [
     text: "Whether it's a wedding, concert, or corporate event, our team manages bouncers and VIP protection to professional crowd control.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230379/12.png",
+    position: "50% 15%",
   },
   {
     number: "04",
@@ -31,6 +39,7 @@ const serviceData = [
     text: "For banks, hotels, and retail spaces, we provide uniformed and trained guards who maintain daily attendance records, monitor premises, and ensure proper reporting.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230377/11.png",
+    position: "50% 12%",
   },
   {
     number: "05",
@@ -38,6 +47,7 @@ const serviceData = [
     text: "We install and manage high-definition surveillance systems with real-time monitoring, control room support, and mobile device integration.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230376/10.jpg",
+    position: "60% 30%",
   },
   {
     number: "06",
@@ -45,6 +55,7 @@ const serviceData = [
     text: "Designed for high-risk zones and VIP protection, our licensed and experienced armed guards offer deterrence, preparedness, and professional support.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230375/9.png",
+    position: "50% 10%",
   },
   {
     number: "07",
@@ -52,6 +63,7 @@ const serviceData = [
     text: "We conduct professional on-site risk assessments and threat analysis to create customized, effective security plans tailored to each location's specific needs.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230375/8.jpg",
+    position: "50% 20%",
   },
   {
     number: "08",
@@ -59,6 +71,7 @@ const serviceData = [
     text: "We protect open and vulnerable construction sites by monitoring equipment, restricting unauthorized access, maintaining entry-exit logs, and performing night patrols.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230374/7.jpg",
+    position: "50% 15%",
   },
   {
     number: "09",
@@ -66,6 +79,7 @@ const serviceData = [
     text: "Our rapid response teams are available at any hour, trained to handle emergency situations, administer first aid, and coordinate emergency protocols.",
     image:
       "https://res.cloudinary.com/k2adrkfy/image/upload/v1796230381/15.png",
+    position: "50% 20%",
   },
 ];
 
@@ -212,6 +226,7 @@ function Career() {
                     src={service.image}
                     alt={service.title}
                     className="career-service-image"
+                    style={{ objectPosition: service.position }}
                     loading="lazy"
                   />
 

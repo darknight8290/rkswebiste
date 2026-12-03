@@ -1,10 +1,9 @@
-
 /* =========================================
    RKS HEADER AND LOGO
 ========================================= */
 
 .rks-navbar {
-  position: absolute;
+  position: fixed; /* logo stays in place while the page scrolls */
   top: 0;
   left: 0;
   z-index: 1001;
