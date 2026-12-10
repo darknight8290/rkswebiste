@@ -1,0 +1,253 @@
+
+@import "./variables.css";
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  scroll-behavior: auto;
+  scroll-padding-top: 100px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--color-ivory);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================
+   RESPONSIVE PAGE GUTTERS
+========================================= */
+
+:root {
+  --page-padding: clamp(24px, 6vw, 100px);
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --page-padding: clamp(24px, 5vw, 55px);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-padding: clamp(18px, 5vw, 24px);
+  }
+}
+
+/* =========================================
+   GLOBAL MEDIA
+========================================= */
+
+img,
+video,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+img {
+  height: auto;
+}
+
+video {
+  width: 100%;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+/* =========================================
+   LINKS AND INTERACTION
+========================================= */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.route-content {
+  width: 100%;
+  min-height: 50vh;
+}
+
+.page-loading {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px var(--page-padding);
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+}
+
+/* =========================================
+   HOME PLACEHOLDER
+========================================= */
+
+.home-placeholder {
+  min-height: 100vh;
+  padding: 120px var(--page-padding);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.home-placeholder h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(35px, 6vw, 75px);
+  font-weight: 500;
+}
+
+/* =========================================
+   LENIS SMOOTH SCROLL
+========================================= */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 80px;
+  }
+
+  .page-loading {
+    min-height: 40vh;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .home-placeholder {
+    min-height: 80vh;
+    padding-top: 100px;
+    padding-bottom: 80px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

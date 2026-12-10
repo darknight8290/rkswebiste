@@ -1,0 +1,323 @@
+/* =========================================
+   MUSIC LICENCES (HOME PAGE SECTION)
+   Compact tabbed layout: one permission is
+   shown at a time, with full details.
+========================================= */
+
+.music-licences {
+  width: 100%;
+  padding: var(--home-section-top, 52px) var(--page-padding)
+    var(--home-section-bottom, 60px);
+  border-top: 1px solid rgba(26, 38, 66, 0.1);
+  background: var(--color-ivory);
+  color: var(--color-navy);
+}
+
+/* ---------- HEADING (refined, smaller than other sections) ---------- */
+
+.music-licences .home-heading-row {
+  align-items: flex-end;
+  padding: 26px 0 28px;
+}
+
+.music-licences .home-heading-row h2 {
+  font-size: clamp(34px, 4.3vw, 58px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.music-licences .home-heading-row h2 em {
+  font-weight: 400;
+}
+
+.music-licences .home-heading-row p {
+  max-width: 400px;
+  font-size: 15px;
+}
+
+/* ---------- TABS ---------- */
+
+.licence-tabs-wrap {
+  margin-top: 4px;
+}
+
+.licence-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.licence-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 16px;
+  border: 1px solid rgba(26, 38, 66, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-navy);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.licence-tab:hover {
+  border-color: var(--color-gold);
+}
+
+.licence-tab-name {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.licence-tab-note {
+  color: var(--home-muted, #4f4b45);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+}
+
+.licence-tab.is-active {
+  border-color: var(--color-navy);
+  background: var(--color-navy);
+  color: var(--color-ivory);
+}
+
+.licence-tab.is-active .licence-tab-name {
+  color: var(--color-gold);
+}
+
+.licence-tab.is-active .licence-tab-note {
+  color: rgba(247, 243, 235, 0.8);
+}
+
+.licence-tab:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* ---------- PANEL ---------- */
+
+.licence-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 28px;
+  align-items: start;
+  padding: 18px;
+  border: 1px solid rgba(26, 38, 66, 0.16);
+  border-radius: 10px;
+  background: var(--home-card, #fffdf8);
+  box-shadow: 0 14px 28px -22px rgba(26, 38, 66, 0.5);
+  animation: licence-fade 0.35s ease;
+}
+
+@keyframes licence-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.licence-panel-image {
+  position: relative;
+  aspect-ratio: 800 / 520;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-navy);
+}
+
+.licence-panel-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.licence-panel-content {
+  min-width: 0;
+  padding: 2px 4px 2px 0;
+}
+
+.licence-kind {
+  color: var(--home-gold-text, #8f5f14);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.licence-panel-content h3 {
+  margin-top: 6px;
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.licence-summary {
+  margin-top: 10px;
+  color: var(--home-muted, #4f4b45);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.licence-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 14px;
+}
+
+.licence-details > div {
+  padding: 10px 0 12px;
+  border-top: 1px solid rgba(26, 38, 66, 0.14);
+}
+
+.licence-details dt {
+  margin-bottom: 4px;
+  color: var(--color-burgundy);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.licence-details dd {
+  margin: 0;
+  color: var(--color-navy);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ---------- GOOD TO KNOW (COMPACT) ---------- */
+
+.licence-know {
+  margin-top: 22px;
+  padding: 18px clamp(18px, 2.5vw, 28px) 14px;
+  border: 1px solid var(--color-burgundy);
+  box-shadow:
+    inset 0 0 0 5px var(--color-ivory),
+    inset 0 0 0 6px rgba(107, 31, 42, 0.4);
+}
+
+.licence-know-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--color-gold);
+}
+
+.licence-know-head h3 {
+  color: var(--color-burgundy);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.licence-know-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.licence-know-item h4 {
+  color: var(--color-navy);
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.licence-know-item p {
+  margin-top: 5px;
+  color: var(--home-muted, #4f4b45);
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.licence-disclaimer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(26, 38, 66, 0.14);
+  color: var(--home-muted, #4f4b45);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .licence-panel {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .licence-panel-image {
+    max-height: 260px;
+    aspect-ratio: 800 / 420;
+  }
+
+  .licence-know-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 700px) {
+  .music-licences {
+    padding-top: var(--home-section-top, 40px);
+    padding-bottom: var(--home-section-bottom, 46px);
+  }
+
+  .music-licences .home-heading-row h2 {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+
+  .licence-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .licence-tab {
+    padding: 10px 12px;
+  }
+
+  .licence-tab-name {
+    font-size: 21px;
+  }
+
+  .licence-panel {
+    padding: 12px;
+  }
+
+  .licence-panel-image {
+    max-height: 200px;
+  }
+
+  .licence-details {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .licence-tab {
+    transition: none;
+  }
+
+  .licence-panel {
+    animation: none;
+  }
+}
